@@ -1,6 +1,6 @@
 // Service worker da Plataforma CCT: guarda a interface para abrir rápido e sem internet.
 // Os dados vêm da planilha a cada abertura; sem conexão, a página mostra a última cópia salva.
-const VERSAO = 'cct-v2';
+const VERSAO = 'cct-v4';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
